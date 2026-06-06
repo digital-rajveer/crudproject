@@ -1,0 +1,18 @@
+{% extends 'crudapp/base.html' %}
+
+{% block title %}Login - CRUD Project{% endblock %}
+
+{% block header %}Login to your account{% endblock %}
+
+{% block content %}
+<div class="card">
+    <form method="post">
+        {% csrf_token %}
+        <div>{{ form.as_p }}</div>
+        <button type="submit">Login</button>
+    </form>
+    <div class="form-footer">
+        <p>Don't have an account? <a class="cta-link" href="{% url 'signup' %}">Signup here</a>.</p>
+    </div>
+</div>
+{% endblock %}

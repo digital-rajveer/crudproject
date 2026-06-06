@@ -1,0 +1,18 @@
+{% extends 'crudapp/base.html' %}
+
+{% block title %}Confirm Delete - CRUD Project{% endblock %}
+{% block header %}Confirm Delete{% endblock %}
+
+{% block content %}
+<div class="card">
+    <p>Are you sure you want to delete the entry for <strong>{{ entry.name }}</strong>?</p>
+    <p class="form-note">This action cannot be undone. The entry will be removed permanently.</p>
+    <form method="post" action="">
+        {% csrf_token %}
+        <div class="button-row">
+            <button type="submit" class="btn">Delete Entry</button>
+            <a class="btn-secondary" href="{% url 'dashboard' %}">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

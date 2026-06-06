@@ -1,0 +1,30 @@
+{% extends 'crudapp/base.html' %}
+
+{% block title %}Home - CRUD Project{% endblock %}
+
+{% block header %}Welcome to the my CRUD project{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <h2 style="color: blue;">create account!</h2>
+    <p>Modern design, secure authentication and a polished dashboard for managing entries with ease.</p>
+    <div class="button-row">
+        <a class="btn btn-primary" href="{% url 'signup' %}">Create Account</a>
+        <a class="btn btn-secondary" href="{% url 'login' %}">Login Now</a>
+    </div>
+</div>
+<div class="card">
+    <h3>What you can do</h3>
+    <ul>
+        <li>Sign up and log in with Django authentication</li>
+        <li>Save data entries and view them in a clean dashboard</li>
+        <li>Use a polished interface with premium buttons and cards</li>
+    </ul>
+</div>
+{% if user.is_authenticated %}
+    <div class="status-panel">
+        <strong>Welcome back, {{ user.username }}!</strong>
+        <p>Continue to your dashboard to add new entries and review saved data.</p>
+    </div>
+{% endif %}
+{% endblock %}

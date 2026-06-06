@@ -1,0 +1,84 @@
+{% extends 'crudapp/base.html' %}
+
+{% block title %}Dashboard - CRUD Project{% endblock %}
+
+{% block header %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <h2>Welcome, {{ request.user.username }}</h2>
+    <p>Capture beautiful data entries and review your most recent submissions with premium styling.</p>
+</div>
+
+<div class="card">
+    <form method="post" action="{% url 'create_entry' %}">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+
+        <div class="form-group">
+            {{ form.name.label_tag }}
+            {{ form.name }}
+            {{ form.name.errors }}
+        </div>
+        <div class="form-group">
+            {{ form.email.label_tag }}
+            {{ form.email }}
+            {{ form.email.errors }}
+        </div>
+        <div class="form-group">
+            {{ form.contact_number.label_tag }}
+            {{ form.contact_number }}
+            {{ form.contact_number.errors }}
+        </div>
+        <div class="form-group">
+            {{ form.address.label_tag }}
+            {{ form.address }}
+            {{ form.address.errors }}
+        </div>
+        <div class="form-group">
+            {{ form.message.label_tag }}
+            {{ form.message }}
+            {{ form.message.errors }}
+        </div>
+
+        <button type="submit">Save Entry</button>
+    </form>
+</div>
+
+<h3>Recent Entries</h3>
+{% if entries %}
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Contact</th>
+                <th>Address</th>
+                <th>Message</th>
+                <th>Created</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for entry in entries %}
+                <tr>
+                    <td>{{ entry.name }}</td>
+                    <td>{{ entry.email }}</td>
+                    <td>{{ entry.contact_number }}</td>
+                    <td>{{ entry.address }}</td>
+                    <td>{{ entry.message }}</td>
+                    <td>{{ entry.created_at|date:'Y-m-d H:i' }}</td>
+                    <td>
+                        <div class="button-row action-row">
+                            <a class="btn btn-edit" href="{% url 'edit_entry' entry.pk %}">Edit</a>
+                            <a class="btn btn-delete" href="{% url 'delete_entry' entry.pk %}">Delete</a>
+                        </div>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>No entries have been saved yet.</p>
+{% endif %}
+{% endblock %}
